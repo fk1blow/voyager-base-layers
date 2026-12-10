@@ -24,9 +24,9 @@ enum tap_dance_codes {
   DANCE_3,
 };
 
-#define DUAL_FUNC_0 LT(11, KC_4)
-#define DUAL_FUNC_1 LT(3, KC_6)
-#define DUAL_FUNC_2 LT(8, KC_F16)
+#define DUAL_FUNC_0 LT(9, KC_F23)
+#define DUAL_FUNC_1 LT(14, KC_N)
+#define DUAL_FUNC_2 LT(3, KC_F3)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_voyager(
@@ -91,13 +91,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 const uint16_t PROGMEM combo0[] = { KC_B, KC_V, COMBO_END};
 const uint16_t PROGMEM combo1[] = { KC_BSPC, KC_0, COMBO_END};
 const uint16_t PROGMEM combo2[] = { KC_P, KC_BSLS, COMBO_END};
-const uint16_t PROGMEM combo3[] = { KC_P, KC_BSLS, COMBO_END};
 
 combo_t key_combos[COMBO_COUNT] = {
     COMBO(combo0, KC_SPACE),
     COMBO(combo1, TO(2)),
     COMBO(combo2, TO(7)),
-    COMBO(combo3, TO(0)),
 };
 
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
