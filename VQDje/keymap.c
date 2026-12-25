@@ -20,13 +20,11 @@ enum custom_keycodes {
 enum tap_dance_codes {
   DANCE_0,
   DANCE_1,
-  DANCE_2,
-  DANCE_3,
 };
 
-#define DUAL_FUNC_0 LT(9, KC_F23)
-#define DUAL_FUNC_1 LT(14, KC_N)
-#define DUAL_FUNC_2 LT(3, KC_F3)
+#define DUAL_FUNC_0 LT(12, KC_B)
+#define DUAL_FUNC_1 LT(9, KC_H)
+#define DUAL_FUNC_2 LT(8, KC_F)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_voyager(
@@ -38,8 +36,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   ),
   [1] = LAYOUT_voyager(
     KC_TRANSPARENT, LALT(KC_1),     LALT(KC_2),     LALT(KC_3),     LALT(KC_4),     KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, RALT(KC_BSPC),  
-    KC_TRANSPARENT, KC_TRANSPARENT, LGUI(KC_W),     KC_TRANSPARENT, KC_TRANSPARENT, TD(DANCE_0),                                    RALT(KC_LEFT),  KC_MS_WH_DOWN,  KC_MS_WH_UP,    RALT(KC_RIGHT), RGUI(KC_EQUAL), KC_AUDIO_VOL_UP,
-    KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, TD(DANCE_1),    KC_TRANSPARENT,                                 KC_LEFT,        KC_DOWN,        KC_UP,          KC_RIGHT,       RGUI(KC_MINUS), KC_AUDIO_VOL_DOWN,
+    KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, LALT(LGUI(LCTL(LSFT(KC_R)))),LALT(LGUI(LCTL(LSFT(KC_T)))),                                RALT(KC_LEFT),  KC_MS_WH_DOWN,  KC_MS_WH_UP,    RALT(KC_RIGHT), RGUI(KC_EQUAL), KC_AUDIO_VOL_UP,
+    KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_LEFT,        KC_DOWN,        KC_UP,          KC_RIGHT,       RGUI(KC_MINUS), KC_AUDIO_VOL_DOWN,
     KC_LEFT_CTRL,   KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 DUAL_FUNC_0,    LCTL(LSFT(KC_TAB)),LCTL(KC_TAB),   RGUI(KC_W),     RGUI(RSFT(KC_T)),KC_AUDIO_MUTE,  
                                                     KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT
   ),
@@ -52,8 +50,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   ),
   [3] = LAYOUT_voyager(
     KC_TRANSPARENT, LALT(LCTL(LSFT(KC_1))),LALT(LCTL(LSFT(KC_2))),LALT(LCTL(LSFT(KC_3))),LALT(LCTL(LSFT(KC_4))),KC_TRANSPARENT,                                 RGUI(RSFT(KC_LEFT)),RGUI(KC_LEFT),  RGUI(KC_RIGHT), RGUI(RSFT(KC_RIGHT)),KC_TRANSPARENT, RCTL(KC_BSPC),  
-    KC_TRANSPARENT, KC_TRANSPARENT, LCTL(KC_W),     KC_TRANSPARENT, KC_TRANSPARENT, TD(DANCE_2),                                    RCTL(KC_LEFT),  KC_MS_WH_DOWN,  KC_MS_WH_UP,    RCTL(KC_RIGHT), KC_TRANSPARENT, KC_AUDIO_VOL_UP,
-    KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, TD(DANCE_3),    KC_TRANSPARENT,                                 KC_LEFT,        KC_DOWN,        KC_UP,          KC_RIGHT,       KC_TRANSPARENT, KC_AUDIO_VOL_DOWN,
+    KC_TRANSPARENT, KC_TRANSPARENT, LCTL(KC_W),     KC_TRANSPARENT, KC_TRANSPARENT, TD(DANCE_0),                                    RCTL(KC_LEFT),  KC_MS_WH_DOWN,  KC_MS_WH_UP,    RCTL(KC_RIGHT), KC_TRANSPARENT, KC_AUDIO_VOL_UP,
+    KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, TD(DANCE_1),    KC_TRANSPARENT,                                 KC_LEFT,        KC_DOWN,        KC_UP,          KC_RIGHT,       KC_TRANSPARENT, KC_AUDIO_VOL_DOWN,
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 DUAL_FUNC_1,    RCTL(RSFT(KC_TAB)),RCTL(KC_TAB),   DUAL_FUNC_2,    RCTL(RSFT(KC_T)),KC_AUDIO_MUTE,  
                                                     KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT
   ),
@@ -235,7 +233,7 @@ enum {
     MORE_TAPS            
 };
 
-static tap dance_state[4];
+static tap dance_state[2];
 
 uint8_t dance_step(tap_dance_state_t *state);
 
@@ -258,30 +256,30 @@ void dance_0_reset(tap_dance_state_t *state, void *user_data);
 
 void on_dance_0(tap_dance_state_t *state, void *user_data) {
     if(state->count == 3) {
-        tap_code16(LGUI(KC_T));
-        tap_code16(LGUI(KC_T));
-        tap_code16(LGUI(KC_T));
+        tap_code16(LCTL(KC_T));
+        tap_code16(LCTL(KC_T));
+        tap_code16(LCTL(KC_T));
     }
     if(state->count > 3) {
-        tap_code16(LGUI(KC_T));
+        tap_code16(LCTL(KC_T));
     }
 }
 
 void dance_0_finished(tap_dance_state_t *state, void *user_data) {
     dance_state[0].step = dance_step(state);
     switch (dance_state[0].step) {
-        case SINGLE_TAP: register_code16(LGUI(KC_T)); break;
-        case DOUBLE_TAP: register_code16(LGUI(LSFT(KC_T))); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(LGUI(KC_T)); register_code16(LGUI(KC_T));
+        case SINGLE_TAP: register_code16(LCTL(KC_T)); break;
+        case DOUBLE_TAP: register_code16(LCTL(LSFT(KC_T))); break;
+        case DOUBLE_SINGLE_TAP: tap_code16(LCTL(KC_T)); register_code16(LCTL(KC_T));
     }
 }
 
 void dance_0_reset(tap_dance_state_t *state, void *user_data) {
     wait_ms(10);
     switch (dance_state[0].step) {
-        case SINGLE_TAP: unregister_code16(LGUI(KC_T)); break;
-        case DOUBLE_TAP: unregister_code16(LGUI(LSFT(KC_T))); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(LGUI(KC_T)); break;
+        case SINGLE_TAP: unregister_code16(LCTL(KC_T)); break;
+        case DOUBLE_TAP: unregister_code16(LCTL(LSFT(KC_T))); break;
+        case DOUBLE_SINGLE_TAP: unregister_code16(LCTL(KC_T)); break;
     }
     dance_state[0].step = 0;
 }
@@ -291,105 +289,37 @@ void dance_1_reset(tap_dance_state_t *state, void *user_data);
 
 void on_dance_1(tap_dance_state_t *state, void *user_data) {
     if(state->count == 3) {
-        tap_code16(LGUI(KC_F));
-        tap_code16(LGUI(KC_F));
-        tap_code16(LGUI(KC_F));
+        tap_code16(LCTL(KC_F));
+        tap_code16(LCTL(KC_F));
+        tap_code16(LCTL(KC_F));
     }
     if(state->count > 3) {
-        tap_code16(LGUI(KC_F));
+        tap_code16(LCTL(KC_F));
     }
 }
 
 void dance_1_finished(tap_dance_state_t *state, void *user_data) {
     dance_state[1].step = dance_step(state);
     switch (dance_state[1].step) {
-        case SINGLE_TAP: register_code16(LGUI(KC_F)); break;
-        case DOUBLE_TAP: register_code16(LGUI(LSFT(KC_F))); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(LGUI(KC_F)); register_code16(LGUI(KC_F));
-    }
-}
-
-void dance_1_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[1].step) {
-        case SINGLE_TAP: unregister_code16(LGUI(KC_F)); break;
-        case DOUBLE_TAP: unregister_code16(LGUI(LSFT(KC_F))); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(LGUI(KC_F)); break;
-    }
-    dance_state[1].step = 0;
-}
-void on_dance_2(tap_dance_state_t *state, void *user_data);
-void dance_2_finished(tap_dance_state_t *state, void *user_data);
-void dance_2_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_2(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(LCTL(KC_T));
-        tap_code16(LCTL(KC_T));
-        tap_code16(LCTL(KC_T));
-    }
-    if(state->count > 3) {
-        tap_code16(LCTL(KC_T));
-    }
-}
-
-void dance_2_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[2].step = dance_step(state);
-    switch (dance_state[2].step) {
-        case SINGLE_TAP: register_code16(LCTL(KC_T)); break;
-        case DOUBLE_TAP: register_code16(LCTL(LSFT(KC_T))); break;
-        case DOUBLE_SINGLE_TAP: tap_code16(LCTL(KC_T)); register_code16(LCTL(KC_T));
-    }
-}
-
-void dance_2_reset(tap_dance_state_t *state, void *user_data) {
-    wait_ms(10);
-    switch (dance_state[2].step) {
-        case SINGLE_TAP: unregister_code16(LCTL(KC_T)); break;
-        case DOUBLE_TAP: unregister_code16(LCTL(LSFT(KC_T))); break;
-        case DOUBLE_SINGLE_TAP: unregister_code16(LCTL(KC_T)); break;
-    }
-    dance_state[2].step = 0;
-}
-void on_dance_3(tap_dance_state_t *state, void *user_data);
-void dance_3_finished(tap_dance_state_t *state, void *user_data);
-void dance_3_reset(tap_dance_state_t *state, void *user_data);
-
-void on_dance_3(tap_dance_state_t *state, void *user_data) {
-    if(state->count == 3) {
-        tap_code16(LCTL(KC_F));
-        tap_code16(LCTL(KC_F));
-        tap_code16(LCTL(KC_F));
-    }
-    if(state->count > 3) {
-        tap_code16(LCTL(KC_F));
-    }
-}
-
-void dance_3_finished(tap_dance_state_t *state, void *user_data) {
-    dance_state[3].step = dance_step(state);
-    switch (dance_state[3].step) {
         case SINGLE_TAP: register_code16(LCTL(KC_F)); break;
         case DOUBLE_TAP: register_code16(LCTL(LSFT(KC_F))); break;
         case DOUBLE_SINGLE_TAP: tap_code16(LCTL(KC_F)); register_code16(LCTL(KC_F));
     }
 }
 
-void dance_3_reset(tap_dance_state_t *state, void *user_data) {
+void dance_1_reset(tap_dance_state_t *state, void *user_data) {
     wait_ms(10);
-    switch (dance_state[3].step) {
+    switch (dance_state[1].step) {
         case SINGLE_TAP: unregister_code16(LCTL(KC_F)); break;
         case DOUBLE_TAP: unregister_code16(LCTL(LSFT(KC_F))); break;
         case DOUBLE_SINGLE_TAP: unregister_code16(LCTL(KC_F)); break;
     }
-    dance_state[3].step = 0;
+    dance_state[1].step = 0;
 }
 
 tap_dance_action_t tap_dance_actions[] = {
         [DANCE_0] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_0, dance_0_finished, dance_0_reset),
         [DANCE_1] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_1, dance_1_finished, dance_1_reset),
-        [DANCE_2] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_2, dance_2_finished, dance_2_reset),
-        [DANCE_3] = ACTION_TAP_DANCE_FN_ADVANCED(on_dance_3, dance_3_finished, dance_3_reset),
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
