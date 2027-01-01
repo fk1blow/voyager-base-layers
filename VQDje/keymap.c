@@ -22,9 +22,9 @@ enum tap_dance_codes {
   DANCE_1,
 };
 
-#define DUAL_FUNC_0 LT(6, KC_F15)
-#define DUAL_FUNC_1 LT(1, KC_7)
-#define DUAL_FUNC_2 LT(1, KC_F8)
+#define DUAL_FUNC_0 LT(10, KC_F2)
+#define DUAL_FUNC_1 LT(13, KC_Z)
+#define DUAL_FUNC_2 LT(9, KC_F3)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_voyager(
@@ -37,8 +37,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [1] = LAYOUT_voyager(
     KC_TRANSPARENT, LALT(KC_1),     LALT(KC_2),     LALT(KC_3),     LALT(KC_4),     KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, RALT(KC_BSPC),  
     KC_CAPS,        LALT(LGUI(LCTL(LSFT(KC_Q)))),LALT(LGUI(LCTL(LSFT(KC_W)))),LALT(LGUI(LCTL(LSFT(KC_E)))),LALT(LGUI(LCTL(LSFT(KC_R)))),LALT(LGUI(LCTL(LSFT(KC_T)))),                                RALT(KC_LEFT),  KC_MS_WH_DOWN,  KC_MS_WH_UP,    RALT(KC_RIGHT), RGUI(KC_EQUAL), KC_AUDIO_VOL_UP,
-    KC_TRANSPARENT, LALT(LGUI(LCTL(LSFT(KC_A)))),LALT(LGUI(LCTL(LSFT(KC_S)))),KC_TRANSPARENT, LALT(LGUI(LCTL(LSFT(KC_F)))),LALT(LGUI(LCTL(LSFT(KC_G)))),                                KC_LEFT,        KC_DOWN,        KC_UP,          KC_RIGHT,       RGUI(KC_MINUS), KC_AUDIO_VOL_DOWN,
-    KC_LEFT_CTRL,   LALT(LGUI(LCTL(LSFT(KC_Z)))),LALT(LGUI(LCTL(LSFT(KC_X)))),KC_TRANSPARENT, KC_TRANSPARENT, LALT(LGUI(LCTL(LSFT(KC_B)))),                                DUAL_FUNC_0,    LCTL(LSFT(KC_TAB)),LCTL(KC_TAB),   RGUI(KC_W),     RGUI(RSFT(KC_T)),KC_AUDIO_MUTE,  
+    KC_TRANSPARENT, LALT(LGUI(LCTL(LSFT(KC_A)))),LALT(LGUI(LCTL(LSFT(KC_S)))),LALT(LGUI(LCTL(LSFT(KC_D)))),LALT(LGUI(LCTL(LSFT(KC_F)))),LALT(LGUI(LCTL(LSFT(KC_G)))),                                KC_LEFT,        KC_DOWN,        KC_UP,          KC_RIGHT,       RGUI(KC_MINUS), KC_AUDIO_VOL_DOWN,
+    KC_LEFT_CTRL,   LALT(LGUI(LCTL(LSFT(KC_Z)))),LALT(LGUI(LCTL(LSFT(KC_X)))),LALT(LGUI(LCTL(LSFT(KC_C)))),LALT(LGUI(LCTL(LSFT(KC_V)))),LALT(LGUI(LCTL(LSFT(KC_B)))),                                DUAL_FUNC_0,    LCTL(LSFT(KC_TAB)),LCTL(KC_TAB),   RGUI(KC_W),     RGUI(RSFT(KC_T)),KC_AUDIO_MUTE,  
                                                     KC_TRANSPARENT, CW_TOGG,                                        KC_TRANSPARENT, KC_TRANSPARENT
   ),
   [2] = LAYOUT_voyager(
