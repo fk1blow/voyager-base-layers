@@ -22,9 +22,9 @@ enum tap_dance_codes {
   DANCE_1,
 };
 
-#define DUAL_FUNC_0 LT(6, KC_P)
-#define DUAL_FUNC_1 LT(12, KC_3)
-#define DUAL_FUNC_2 LT(9, KC_F6)
+#define DUAL_FUNC_0 LT(12, KC_F14)
+#define DUAL_FUNC_1 LT(4, KC_D)
+#define DUAL_FUNC_2 LT(6, KC_F8)
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_voyager(
@@ -38,7 +38,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_TRANSPARENT, LALT(KC_1),     LALT(KC_2),     LALT(KC_3),     LALT(KC_4),     KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, RALT(KC_BSPC),  
     KC_CAPS,        KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, LALT(LGUI(LCTL(LSFT(KC_R)))),LALT(LGUI(LCTL(LSFT(KC_T)))),                                RALT(KC_LEFT),  KC_MS_WH_DOWN,  KC_MS_WH_UP,    RALT(KC_RIGHT), RGUI(KC_EQUAL), KC_AUDIO_VOL_UP,
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, LALT(LGUI(LCTL(LSFT(KC_F)))),LALT(LGUI(LCTL(LSFT(KC_G)))),                                KC_LEFT,        KC_DOWN,        KC_UP,          KC_RIGHT,       RGUI(KC_MINUS), KC_AUDIO_VOL_DOWN,
-    KC_LEFT_CTRL,   KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 DUAL_FUNC_0,    LCTL(LSFT(KC_TAB)),LCTL(KC_TAB),   RGUI(KC_W),     RGUI(RSFT(KC_T)),KC_AUDIO_MUTE,  
+    KC_LEFT_CTRL,   KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, LALT(LGUI(LCTL(LSFT(KC_B)))),                                DUAL_FUNC_0,    LCTL(LSFT(KC_TAB)),LCTL(KC_TAB),   RGUI(KC_W),     RGUI(RSFT(KC_T)),KC_AUDIO_MUTE,  
                                                     KC_TRANSPARENT, CW_TOGG,                                        KC_TRANSPARENT, KC_TRANSPARENT
   ),
   [2] = LAYOUT_voyager(
